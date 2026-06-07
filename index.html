@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flor & Alma – Floristería</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rosa: #f4c2c2;
+    --rosa-oscuro: #c97c7c;
+    --rosa-claro: #fdf0f0;
+    --verde: #7aab8a;
+    --verde-claro: #eef5f0;
+    --crema: #fdf8f3;
+    --texto: #3a2e2e;
+    --texto-suave: #7a6a6a;
+    --blanco: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--texto);
+    background: var(--crema);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(253,248,243,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #f0e8e8;
+    z-index: 1000;
+    padding: 0 2rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px; background: var(--rosa);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--texto);
+    line-height: 1.1;
+  }
+  .nav-logo-text span { display: block; font-size: 0.65rem; font-family: 'Inter', sans-serif; font-weight: 400; color: var(--texto-suave); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--texto-suave);
+    font-size: 0.9rem; font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rosa-oscuro); }
+
+  .nav-cta {
+    background: var(--rosa-oscuro); color: #fff;
+    border: none; padding: 0.5rem 1.2rem;
+    border-radius: 50px; font-size: 0.88rem;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #b56a6a; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--texto); border-radius: 2px; transition: all 0.3s; display: block; }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0;
+    background: var(--crema); border-bottom: 1px solid #f0e8e8;
+    padding: 1.5rem 2rem; z-index: 999;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { text-decoration: none; color: var(--texto); font-size: 1rem; padding: 0.3rem 0; border-bottom: 1px solid #f0e8e8; }
+
+  /* ── HERO ── */
+  #inicio {
+    margin-top: 68px;
+    min-height: 90vh;
+    background: linear-gradient(135deg, #fdf0f0 0%, #fdf8f3 50%, #eef5f0 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 4rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-deco {
+    position: absolute; border-radius: 50%;
+    opacity: 0.25; pointer-events: none;
+  }
+  .hero-deco-1 { width: 350px; height: 350px; background: var(--rosa); top: -80px; right: -80px; }
+  .hero-deco-2 { width: 200px; height: 200px; background: var(--verde); bottom: -50px; left: -50px; }
+
+  .hero-content { position: relative; z-index: 1; max-width: 620px; }
+  .hero-badge {
+    display: inline-block; background: var(--rosa); color: var(--rosa-oscuro);
+    padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.8rem;
+    margin-bottom: 1.2rem; font-weight: 500; letter-spacing: 0.04em;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 600; line-height: 1.15; color: var(--texto);
+    margin-bottom: 1.2rem;
+  }
+  .hero-title em { color: var(--rosa-oscuro); font-style: italic; }
+  .hero-sub { font-size: 1.05rem; color: var(--texto-suave); margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rosa-oscuro); color: #fff;
+    padding: 0.75rem 1.8rem; border-radius: 50px;
+    text-decoration: none; font-size: 0.95rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #b56a6a; }
+  .btn-secondary {
+    background: transparent; color: var(--texto);
+    padding: 0.75rem 1.8rem; border-radius: 50px;
+    border: 1.5px solid #ddd;
+    text-decoration: none; font-size: 0.95rem;
+    transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--rosa-oscuro); }
+
+  /* ── SECCIONES GENERALES ── */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-label {
+    display: inline-block; font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--verde); margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 600;
+    color: var(--texto); margin-bottom: 0.7rem;
+  }
+  .section-sub { color: var(--texto-suave); max-width: 500px; margin: 0 auto; font-size: 0.97rem; }
+
+  /* ── OCASIONES ── */
+  #ocasiones { background: var(--blanco); }
+  .ocasiones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.2rem;
+  }
+  .ocasion-card {
+    background: var(--rosa-claro);
+    border: 1px solid #f0dede;
+    border-radius: 16px;
+    padding: 2rem 1.2rem;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .ocasion-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(180,100,100,0.1); }
+  .ocasion-emoji { font-size: 2.4rem; display: block; margin-bottom: 0.8rem; }
+  .ocasion-nombre { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--texto); margin-bottom: 0.3rem; }
+  .ocasion-desc { font-size: 0.82rem; color: var(--texto-suave); }
+
+  /* ── MÁS VENDIDOS ── */
+  #mas-vendidos { background: var(--crema); }
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .producto-card {
+    background: var(--blanco);
+    border: 1px solid #f0e8e8;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .producto-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.07); }
+  .producto-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+  }
+  .producto-img-1 { background: #fdecea; }
+  .producto-img-2 { background: #fff0f5; }
+  .producto-img-3 { background: #f0f8ec; }
+  .producto-img-4 { background: #fff8e1; }
+  .producto-info { padding: 1.2rem; }
+  .producto-badge {
+    font-size: 0.7rem; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--rosa-oscuro);
+    margin-bottom: 0.3rem; display: block;
+  }
+  .producto-nombre { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--texto); margin-bottom: 0.3rem; }
+  .producto-desc { font-size: 0.82rem; color: var(--texto-suave); margin-bottom: 0.9rem; }
+  .producto-footer { display: flex; align-items: center; justify-content: space-between; }
+  .producto-precio { font-size: 1.15rem; font-weight: 500; color: var(--texto); }
+  .btn-comprar {
+    background: var(--rosa-oscuro); color: #fff;
+    border: none; padding: 0.45rem 1rem;
+    border-radius: 50px; font-size: 0.8rem; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-comprar:hover { background: #b56a6a; }
+
+  /* ── NOSOTROS / FAQ ── */
+  #nosotros { background: var(--verde-claro); }
+  .nosotros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  @media (max-width: 720px) { .nosotros-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+  .nosotros-texto .section-header { text-align: left; }
+  .nosotros-texto .section-label { display: block; }
+  .nosotros-texto p { color: var(--texto-suave); margin-bottom: 1rem; font-size: 0.97rem; }
+  .nosotros-valores { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.2rem; }
+  .valor {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    background: var(--blanco); border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .valor-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .valor-titulo { font-weight: 500; font-size: 0.92rem; color: var(--texto); }
+  .valor-desc { font-size: 0.82rem; color: var(--texto-suave); }
+
+  .faq-lista { display: flex; flex-direction: column; gap: 0.8rem; }
+  .faq-item {
+    background: var(--blanco); border: 1px solid #d8ece0;
+    border-radius: 12px; overflow: hidden;
+  }
+  .faq-pregunta {
+    width: 100%; background: none; border: none;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.2rem; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 0.92rem;
+    font-weight: 500; color: var(--texto); text-align: left;
+  }
+  .faq-chevron { font-size: 1rem; color: var(--verde); transition: transform 0.3s; }
+  .faq-respuesta {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+    font-size: 0.87rem; color: var(--texto-suave);
+    padding: 0 1.2rem;
+  }
+  .faq-item.open .faq-respuesta { max-height: 200px; padding: 0 1.2rem 1rem; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #3a2e2e; color: #d4c4c4;
+    padding: 3.5rem 2rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 720px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: #f4c2c2;
+    margin-bottom: 0.6rem;
+  }
+  .footer-desc { font-size: 0.85rem; line-height: 1.7; color: #b0a0a0; max-width: 240px; }
+  .footer-redes { display: flex; gap: 0.7rem; margin-top: 1rem; }
+  .red-social {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(244,194,194,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: #f4c2c2; font-size: 1.1rem; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .red-social:hover { background: rgba(244,194,194,0.3); }
+
+  .footer-col h4 {
+    font-size: 0.82rem; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #f4c2c2;
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .footer-col ul li { font-size: 0.85rem; color: #b0a0a0; }
+  .footer-col ul a { color: #b0a0a0; text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: #f4c2c2; }
+  .footer-col .info-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.85rem; color: #b0a0a0; margin-bottom: 0.6rem; }
+  .footer-bottom {
+    border-top: 1px solid #4e3e3e; margin-top: 2.5rem; padding-top: 1.2rem;
+    text-align: center; font-size: 0.8rem; color: #7a6060;
+    max-width: 1100px; margin-left: auto; margin-right: auto;
+  }
+
+  /* ── RESPONSIVE NAV ── */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (min-width: 769px) {
+    .mobile-menu { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <div class="nav-logo-icon">🌸</div>
+    <div class="nav-logo-text">
+      Flor & Alma
+      <span>floristería artesanal</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#ocasiones">Ocasiones</a></li>
+    <li><a href="#mas-vendidos">Más vendidos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#mas-vendidos" class="nav-cta">Ver catálogo</a>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MENÚ MÓVIL -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#ocasiones" onclick="cerrarMenu()">Ocasiones</a>
+  <a href="#mas-vendidos" onclick="cerrarMenu()">Más vendidos</a>
+  <a href="#nosotros" onclick="cerrarMenu()">Nosotros & FAQ</a>
+  <a href="#contacto" onclick="cerrarMenu()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🌿 Flores frescas cada día</span>
+    <h1 class="hero-title">El regalo perfecto<br>nace de una <em>flor</em></h1>
+    <p class="hero-sub">Arreglos florales artesanales para cada momento especial. Diseñados con amor, entregados con cuidado.</p>
+    <div class="hero-btns">
+      <a href="#mas-vendidos" class="btn-primary">Ver más vendidos</a>
+      <a href="#ocasiones" class="btn-secondary">Explorar ocasiones</a>
+    </div>
+  </div>
+</section>
+
+<!-- OCASIONES -->
+<section id="ocasiones">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Celebra cada momento</span>
+      <h2 class="section-title">Flores para cada ocasión</h2>
+      <p class="section-sub">Desde bodas íntimas hasta cumpleaños sorpresa, tenemos el arreglo perfecto para ti.</p>
+    </div>
+    <div class="ocasiones-grid">
+      <div class="ocasion-card">
+        <span class="ocasion-emoji">💍</span>
+        <p class="ocasion-nombre">Bodas</p>
+        <p class="ocasion-desc">Ramos nupciales, centros de mesa y decoración floral</p>
+      </div>
+      <div class="ocasion-card">
+        <span class="ocasion-emoji">💑</span>
+        <p class="ocasion-nombre">Aniversarios</p>
+        <p class="ocasion-desc">Demuestra tu amor con arreglos románticos únicos</p>
+      </div>
+      <div class="ocasion-card">
+        <span class="ocasion-emoji">👩</span>
+        <p class="ocasion-nombre">Día de la Madre</p>
+        <p class="ocasion-desc">El mejor homenaje para quien más quieres</p>
+      </div>
+      <div class="ocasion-card">
+        <span class="ocasion-emoji">🎂</span>
+        <p class="ocasion-nombre">Cumpleaños</p>
+        <p class="ocasion-desc">Sorprende con flores frescas y coloridas</p>
+      </div>
+      <div class="ocasion-card">
+        <span class="ocasion-emoji">🕊️</span>
+        <p class="ocasion-nombre">Pésames</p>
+        <p class="ocasion-desc">Coronas y centros florales con todo el respeto</p>
+      </div>
+      <div class="ocasion-card">
+        <span class="ocasion-emoji">🎓</span>
+        <p class="ocasion-nombre">Graduaciones</p>
+        <p class="ocasion-desc">Celebra los logros con un ramo especial</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÁS VENDIDOS -->
+<section id="mas-vendidos">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Los favoritos</span>
+      <h2 class="section-title">Más vendidos</h2>
+      <p class="section-sub">Los arreglos que más enamoran a nuestros clientes, semana tras semana.</p>
+    </div>
+    <div class="productos-grid">
+      <div class="producto-card">
+        <div class="producto-img producto-img-1">🌹</div>
+        <div class="producto-info">
+          <span class="producto-badge">⭐ El más pedido</span>
+          <p class="producto-nombre">Ramo de rosas rojas</p>
+          <p class="producto-desc">12 rosas premium con follaje verde y papel kraft</p>
+          <div class="producto-footer">
+            <span class="producto-precio">39,90 €</span>
+            <button class="btn-comprar">Pedir</button>
+          </div>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-img producto-img-2">💐</div>
+        <div class="producto-info">
+          <span class="producto-badge">🌸 Más romántico</span>
+          <p class="producto-nombre">Bouquet silvestre</p>
+          <p class="producto-desc">Mezcla de peonías, fresias y eucalipto fresco</p>
+          <div class="producto-footer">
+            <span class="producto-precio">47,00 €</span>
+            <button class="btn-comprar">Pedir</button>
+          </div>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-img producto-img-3">🌻</div>
+        <div class="producto-info">
+          <span class="producto-badge">☀️ Muy alegre</span>
+          <p class="producto-nombre">Ramo de girasoles</p>
+          <p class="producto-desc">Girasoles frescos con limonium y lazos de rafia</p>
+          <div class="producto-footer">
+            <span class="producto-precio">29,90 €</span>
+            <button class="btn-comprar">Pedir</button>
+          </div>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-img producto-img-4">🌷</div>
+        <div class="producto-info">
+          <span class="producto-badge">💛 Primaveral</span>
+          <p class="producto-nombre">Tulipanes pastel</p>
+          <p class="producto-desc">20 tulipanes en tonos pastel con papel vegetal</p>
+          <div class="producto-footer">
+            <span class="producto-precio">34,50 €</span>
+            <button class="btn-comprar">Pedir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS + FAQ -->
+<section id="nosotros">
+  <div class="section-inner">
+    <div class="nosotros-grid">
+      <div class="nosotros-texto">
+        <div class="section-header">
+          <span class="section-label">Quiénes somos</span>
+          <h2 class="section-title">Pasión por las flores desde 1998</h2>
+        </div>
+        <p>En <strong>Flor & Alma</strong> llevamos más de 25 años creando arreglos florales artesanales que transmiten emociones. Cada ramo que sale de nuestras manos es único e irrepetible.</p>
+        <p>Trabajamos solo con flores de temporada, de proveedores locales y sostenibles, porque creemos que la belleza y el respeto por la naturaleza van de la mano.</p>
+        <div class="nosotros-valores">
+          <div class="valor">
+            <span class="valor-icon">🌿</span>
+            <div>
+              <p class="valor-titulo">Flores de temporada</p>
+              <p class="valor-desc">Siempre frescas, siempre locales</p>
+            </div>
+          </div>
+          <div class="valor">
+            <span class="valor-icon">🎨</span>
+            <div>
+              <p class="valor-titulo">Diseño personalizado</p>
+              <p class="valor-desc">Cada arreglo, único para ti</p>
+            </div>
+          </div>
+          <div class="valor">
+            <span class="valor-icon">🚚</span>
+            <div>
+              <p class="valor-titulo">Entrega a domicilio</p>
+              <p class="valor-desc">En Badajoz y alrededores</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header" style="text-align:left; margin-bottom: 1.5rem;">
+          <span class="section-label">Preguntas frecuentes</span>
+          <h2 class="section-title" style="font-size:1.6rem;">Te ayudamos a elegir</h2>
+        </div>
+        <div class="faq-lista">
+          <div class="faq-item">
+            <button class="faq-pregunta">¿Hacéis pedidos personalizados? <span class="faq-chevron">▾</span></button>
+            <div class="faq-respuesta">Sí, con mucho gusto. Puedes venir a la tienda o llamarnos y diseñamos juntos el arreglo perfecto para tu ocasión.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-pregunta">¿Hacéis entregas a domicilio? <span class="faq-chevron">▾</span></button>
+            <div class="faq-respuesta">Sí, realizamos entregas en Badajoz y municipios cercanos. Consúltanos disponibilidad para tu zona.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-pregunta">¿Con cuánta antelación debo encargar? <span class="faq-chevron">▾</span></button>
+            <div class="faq-respuesta">Para pedidos estándar con 24h es suficiente. Para bodas y eventos grandes, recomendamos contactarnos con al menos 2 semanas de antelación.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-pregunta">¿Qué formas de pago aceptáis? <span class="faq-chevron">▾</span></button>
+            <div class="faq-respuesta">Aceptamos efectivo, tarjeta y transferencia bancaria. Para pedidos grandes pedimos un 50% de anticipo.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-pregunta">¿Podéis decorar eventos completos? <span class="faq-chevron">▾</span></button>
+            <div class="faq-respuesta">Por supuesto. Nos encargamos de bodas, comuniones, bautizos y eventos corporativos. Cuéntanos tu proyecto y te hacemos un presupuesto sin compromiso.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-logo-text">🌸 Flor & Alma</p>
+      <p class="footer-desc">Floristería artesanal en el corazón de Badajoz. Llevamos más de 25 años regalando momentos especiales a través de las flores.</p>
+      <div class="footer-redes">
+        <a href="#" class="red-social" aria-label="Instagram">📷</a>
+        <a href="#" class="red-social" aria-label="Facebook">📘</a>
+        <a href="#" class="red-social" aria-label="WhatsApp">💬</a>
+        <a href="#" class="red-social" aria-label="TikTok">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menú</h4>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#ocasiones">Ocasiones</a></li>
+        <li><a href="#mas-vendidos">Más vendidos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horario</h4>
+      <ul>
+        <li>Lun – Vie: 9:00 – 20:00</li>
+        <li>Sábado: 9:00 – 14:00</li>
+        <li>Domingo: cerrado</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <div class="info-item">📍 Calle de las Flores, 12<br>06001 Badajoz</div>
+      <div class="info-item">📞 <a href="tel:+34924000000" style="color:#b0a0a0;">924 00 00 00</a></div>
+      <div class="info-item">✉️ <a href="mailto:hola@floryalma.es" style="color:#b0a0a0;">hola@floryalma.es</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Flor & Alma · Todos los derechos reservados · Badajoz
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  function cerrarMenu() {
+    mobileMenu.classList.remove('open');
+  }
+
+  document.querySelectorAll('.faq-pregunta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
